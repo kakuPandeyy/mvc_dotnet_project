@@ -1,0 +1,30 @@
+﻿@using bookStore.Model
+@model Category
+@{
+    ViewData["Title"] = "Add Category";
+}
+
+<h1 class="cat-title cat-title-spaced">Add Category</h1>
+
+<section class="cat-card">
+    <form asp-action="Create" method="post" class="cat-form">
+
+        <div asp-validation-summary="ModelOnly" class="cat-error"></div>
+
+        <div class="cat-field">
+            <label asp-for="Name" class="cat-label">Category name</label>
+            <input asp-for="Name" class="cat-input" placeholder="e.g. Fiction" autocomplete="off" />
+            <span asp-validation-for="Name" class="cat-error"></span>
+        </div>
+
+        <div class="cat-buttons">
+            <button type="submit" class="cat-btn cat-btn-primary">Create</button>
+            <a class="cat-btn cat-btn-outline-gray" asp-action="Index">Cancel</a>
+        </div>
+
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

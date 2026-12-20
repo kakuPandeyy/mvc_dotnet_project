@@ -1,0 +1,78 @@
+﻿@using bookStore.Model
+@model List<Category>
+@{
+    ViewData["Title"] = "Category Page";
+}
+
+<div class="cat-header">
+    <div>
+        <h1 class="cat-title">Category List</h1>
+        <p class="cat-count">@Model.Count @(Model.Count == 1 ? "category" : "categories")</p>
+    </div>
+    <a class="cat-btn cat-btn-primary" asp-action="Create">+ Add Category</a>
+</div>
+
+@* Success message. The controller sets it with: TempData["Success"] = "..."; *@
+@if (TempData["Success"] != null)
+{
+    <div class="cat-flash" role="status" data-flash>
+        <span>@TempData["Success"]</span>
+        <button type="button" class="cat-flash-close" data-flash-close aria-label="Dismiss message">&times;</button>
+    </div>
+}
+
+<section class="cat-card cat-card-flush">
+    <div class="cat-scroll">
+        <div class="cat-table" role="table" aria-label="Categories">
+
+            <div class="cat-row cat-row-head" role="row">
+                <div role="columnheader">Id</div>
+                <div role="columnheader">Name</div>
+                <div role="columnheader" class="cat-right">Actions</div>
+            </div>
+
+            @foreach (Category category in Model)
+            {
+                <div class="cat-row" role="row">
+                    <div role="cell" class="cat-muted">@category.index</div>
+                    <div role="cell" class="cat-name">@category.Name</div>
+                    <div role="cell" class="cat-actions">
+
+                        @* Normal state: Edit + Delete *@
+                        <div class="cat-actions-idle" data-idle>
+                            <a class="cat-btn cat-btn-sm cat-btn-outline"
+                               asp-action="Edit" asp-route-id="@category.index"
+                               aria-label="Edit @category.Name">Edit</a>
+
+                            <button type="button" class="cat-btn cat-btn-sm cat-btn-danger-outline"
+                                    data-delete-ask aria-label="Delete @category.Name">Delete</button>
+                        </div>
+
+                        @* Confirm state: hidden until Delete is clicked (see category.js) *@
+                        <form class="cat-confirm" method="post"
+                              asp-action="Delete" asp-route-id="@category.index"
+                              data-confirm hidden>
+                            <span class="cat-confirm-text">Delete this category?</span>
+                            <button type="submit" class="cat-btn cat-btn-sm cat-btn-danger">Yes, delete</button>
+                            <button type="button" class="cat-btn cat-btn-sm cat-btn-outline-gray" data-delete-cancel>No</button>
+                        </form>
+
+                    </div>
+                </div>
+            }
+
+            @if (!Model.Any())
+            {
+                <div class="cat-empty">
+                    <p class="cat-empty-title">No categories yet</p>
+                    <p>Click "Add Category" to create your first one.</p>
+                </div>
+            }
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/category.js" asp-append-version="true"></script>
+}

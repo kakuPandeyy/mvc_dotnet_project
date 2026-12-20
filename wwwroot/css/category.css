@@ -1,0 +1,153 @@
+/* Category pages. Linked from _Layout.cshtml (see notes). */
+
+:root {
+    --cat-accent: #4f46e5;
+    --cat-danger: #b91c1c;
+    --cat-text: #111827;
+    --cat-muted: #4b5563;
+    --cat-border: #e5e7eb;
+}
+
+/* ---------- headings ---------- */
+.cat-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.cat-title { margin: 0; font-size: 2rem; line-height: 1.2; color: var(--cat-text); letter-spacing: -0.02em; }
+.cat-title-spaced { margin-bottom: 20px; }
+.cat-count { margin: 6px 0 0; color: var(--cat-muted); }
+
+/* ---------- buttons (works on <a> and <button>) ---------- */
+.cat-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+.cat-btn:hover { filter: brightness(.94); }
+.cat-btn:focus-visible,
+.cat-input:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.cat-btn-sm { min-height: 40px; padding: 0 16px; }
+
+.cat-btn-primary        { background: var(--cat-accent); color: #fff; }
+.cat-btn-primary:hover  { color: #fff; }
+.cat-btn-outline        { background: #fff; color: #3730a3; border-color: #6366f1; }
+.cat-btn-danger-outline { background: #fff; color: var(--cat-danger); border-color: #ef4444; }
+.cat-btn-danger         { background: var(--cat-danger); color: #fff; }
+.cat-btn-outline-gray   { background: #fff; color: #374151; border-color: #9ca3af; }
+
+/* ---------- cards ---------- */
+.cat-card {
+    background: #fff;
+    border: 1px solid var(--cat-border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, .04);
+}
+.cat-card-flush { padding: 0; overflow: hidden; }
+
+/* ---------- success message ---------- */
+.cat-flash {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    border-radius: 10px;
+    color: #065f46;
+}
+.cat-flash-close {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+/* ---------- table made of grid rows ---------- */
+.cat-scroll { overflow-x: auto; }
+.cat-table  { min-width: 560px; }
+
+.cat-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 320px;
+    align-items: center;
+    padding: 10px 24px;
+    min-height: 64px;
+    border-bottom: 1px solid #f0f1f4;
+}
+.cat-row:not(.cat-row-head):hover { background: #f9fafb; }
+.cat-row-head {
+    min-height: 48px;
+    padding-top: 0;
+    padding-bottom: 0;
+    background: #f9fafb;
+    border-bottom-color: var(--cat-border);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--cat-muted);
+}
+.cat-right { text-align: right; }
+.cat-muted { color: var(--cat-muted); }
+.cat-name  { font-weight: 600; color: var(--cat-text); }
+
+.cat-actions { display: flex; justify-content: flex-end; }
+.cat-actions-idle,
+.cat-confirm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+/* display:flex above would beat the hidden attribute, so restore it */
+.cat-actions-idle[hidden],
+.cat-confirm[hidden] { display: none; }
+.cat-confirm-text { font-size: 14px; font-weight: 600; color: var(--cat-danger); }
+
+.cat-empty { padding: 48px 24px; text-align: center; color: var(--cat-muted); }
+.cat-empty p { margin: 0 0 4px; }
+.cat-empty-title { font-weight: 600; color: var(--cat-text); }
+
+/* ---------- forms (Create / Edit) ---------- */
+.cat-form  { display: flex; flex-direction: column; gap: 16px; }
+.cat-field { display: flex; flex-direction: column; gap: 6px; max-width: 480px; }
+.cat-label { font-size: 14px; font-weight: 600; color: #374151; }
+.cat-input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--cat-text);
+    background: #fff;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+}
+.cat-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ASP.NET validation messages */
+.cat-error,
+.field-validation-error,
+.validation-summary-errors { color: var(--cat-danger); font-size: 14px; }
+.input-validation-error { border-color: #ef4444; }
